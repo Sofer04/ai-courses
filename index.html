@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Курсы по ИИ</title>
+  <meta name="description" content="Личная подборка бесплатных курсов по нейросетям, созданию приложений и работе с ИИ.">
+  <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Курсы ИИ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-2: #EEF1F6;
+      --border: #E2E6EE;
+      --border-strong: #CBD3E1;
+      --text: #111827;
+      --text-2: #4B5565;
+      --text-3: #6B7280;
+      --accent: #1E40AF;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF4FF;
+      --accent-text: #1E40AF;
+      --done-bg: #ECFDF5;
+      --done-border: #A7F3D0;
+      --done-text: #065F46;
+      --ring: rgba(30, 64, 175, 0.35);
+      --header-bg: rgba(246, 247, 249, 0.88);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-2: #1F2631;
+      --border: #2A3241;
+      --border-strong: #3B4659;
+      --text: #F0F4F8;
+      --text-2: #A6B2C2;
+      --text-3: #8492A6;
+      --accent: #2563EB;
+      --accent-hover: #3B82F6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93C5FD;
+      --done-bg: rgba(16, 185, 129, 0.14);
+      --done-border: rgba(16, 185, 129, 0.35);
+      --done-text: #6EE7B7;
+      --ring: rgba(96, 165, 250, 0.45);
+      --header-bg: rgba(13, 17, 23, 0.88);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-pill b {
+      color: var(--text);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      color: var(--text-2);
+      font-size: 15px;
+      max-width: 65ch;
+    }
+
+    .path-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .path-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .path-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin: 0;
+    }
+
+    .path-hint {
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .path-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .step-btn.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn.is-done .step-num {
+      background: var(--done-text);
+      color: #FFFFFF;
+    }
+
+    .step-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      appearance: none;
+      transition: border-color 0.15s ease;
+    }
+
+    #search::placeholder {
+      color: var(--text-3);
+    }
+
+    #search:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-3);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .clear-btn[hidden] {
+      display: none;
+    }
+
+    .clear-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 38px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 38px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      scroll-margin-top: 96px;
+    }
+
+    .card.is-done {
+      border-color: var(--done-border);
+    }
+
+    .card.is-highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .provider {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .done-badge {
+      background: var(--done-bg);
+      color: var(--done-text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      margin: 12px 0 8px;
+    }
+
+    .desc {
+      margin: 0 0 14px;
+      color: var(--text-2);
+      font-size: 15px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--text-3);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .meta svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .note-box {
+      margin-bottom: 14px;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .note-input::placeholder {
+      color: var(--text-3);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-check:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-check.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+
+    .btn-note {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-3);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-note:hover,
+    .btn-note.has-note {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text-2);
+    }
+
+    .empty p {
+      margin: 0 0 14px;
+    }
+
+    .btn-reset {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text-3);
+      font-size: 13px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .path-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .segmented {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L14.6 9.4L21.5 12L14.6 14.6L12 21.5L9.4 14.6L2.5 12L9.4 9.4L12 2.5Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <h1>Курсы по ИИ</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="progress-pill" aria-live="polite"><b id="done">0</b> из <span id="total">6</span></span>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему"></button>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p class="intro">Бесплатные курсы по нейросетям, созданию приложений и работе с ИИ на русском языке — в одном месте, чтобы учиться в своём темпе.</p>
+
+    <section class="path-box" aria-label="Рекомендуемый порядок">
+      <div class="path-head">
+        <h2 class="path-title">С чего начать</h2>
+        <span class="path-hint">Нажми, чтобы перейти к курсу</span>
+      </div>
+      <div class="path-steps" id="path-steps"></div>
+    </section>
+
+    <section class="controls" aria-label="Поиск и фильтры">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input id="search" type="search" aria-label="Поиск курсов" placeholder="Найти курс или инструмент" autocomplete="off">
+          <button id="clear-search" class="clear-btn" type="button" aria-label="Очистить поиск" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Статус прохождения" id="status-group">
+          <button type="button" class="seg-btn" data-status="all" aria-pressed="true">Все</button>
+          <button type="button" class="seg-btn" data-status="todo" aria-pressed="false">Осталось</button>
+          <button type="button" class="seg-btn" data-status="done" aria-pressed="false">Пройдено</button>
+        </div>
+      </div>
+
+      <div class="chips" role="group" aria-label="Направление" id="category-chips"></div>
+    </section>
+
+    <section id="grid" class="grid" aria-label="Список курсов"></section>
+
+    <div class="empty" id="empty" hidden>
+      <p>По выбранным условиям курсов не найдено.</p>
+      <button type="button" class="btn-reset" id="reset-filters">Сбросить фильтры</button>
+    </div>
+
+    <footer class="footer">
+      <p>Отметки и заметки сохраняются локально в браузере на этом устройстве. Условия курсов могут меняться — проверяй их на сайтах организаторов.</p>
+      <p>Подборка составлена 24 декабря 2026 года. Курсы открываются на сайтах образовательных платформ; может понадобиться регистрация. Бесплатное обучение не означает бесплатный доступ ко всем сторонним ИИ-сервисам.</p>
+    </footer>
+  </main>
+
+  <script>
+    const courses = [
+      {
+        id: 'codex',
+        provider: 'InterLAB',
+        category: 'code',
+        tag: 'Приложения',
+        title: 'Вайбкодинг через Claude Code и Codex',
+        desc: 'Постановка задач агенту, файлы проекта, проверка изменений, тесты и Git. Есть урок по первой работе с Codex.',
+        meta: 'Бесплатно · около 20 часов · 15 уроков',
+        url: 'https://courses.interlab.app/courses/claude-codex-vibe'
+      },
+      {
+        id: 'vibe',
+        provider: 'Яндекс Практикум',
+        category: 'code',
+        tag: 'Приложения',
+        title: 'Вайбкодинг',
+        desc: 'Знакомство с созданием продуктов с помощью нейросетей. Бесплатная вводная часть включает создание первого прототипа.',
+        meta: 'Бесплатная вводная часть · полный курс платный',
+        url: 'https://start.practicum.yandex/vibe-coding-free/'
+      },
+      {
+        id: 'study',
+        provider: 'Яндекс Образование',
+        category: 'study',
+        tag: 'Учёба',
+        title: 'Нейросети для учёбы',
+        desc: 'Конспекты, доклады, презентации, поиск информации и подготовка к экзаменам. Для начинающих студентов.',
+        meta: 'Бесплатно · 13 часов · сертификат',
+        url: 'https://start.practicum.yandex/ai-for-study/'
+      },
+      {
+        id: 'skillbox',
+        provider: 'Skillbox',
+        category: 'creative',
+        tag: 'Контент',
+        title: 'AI-креатор: бесплатный мини-курс',
+        desc: 'Создание текстов, изображений и коротких видео с помощью нейросетей, в том числе ChatGPT.',
+        meta: 'Бесплатный мини-курс · программа на 3 дня',
+        url: 'https://bootcamp.skillbox.ru/ai-creator'
+      },
+      {
+        id: 'giga',
+        provider: 'Нетология',
+        category: 'prompt',
+        tag: 'Промптинг',
+        title: 'ГигаЧат для начинающих',
+        desc: 'Практические сценарии работы с текстами, идеями, планами и изображениями. Курс посвящён ГигаЧату.',
+        meta: 'Бесплатно · самостоятельно · сертификат после теста',
+        url: 'https://netology.ru/programs/bpgigachat'
+      },
+      {
+        id: 'master',
+        provider: 'Skillbox',
+        category: 'prompt',
+        tag: 'Промптинг',
+        title: 'Нейросети с нуля',
+        desc: 'Вводный мастер-класс о популярных нейросетях; среди заявленных инструментов — ChatGPT и Gemini.',
+        meta: 'Бесплатный мастер-класс · вводный уровень',
+        url: 'https://bootcamp.skillbox.ru/neyroset'
+      }
+    ];
+
+    const startPath = [
+      { id: 'codex', short: 'Codex и Claude Code' },
+      { id: 'vibe', short: 'Вайбкодинг Яндекса' },
+      { id: 'study', short: 'Нейросети для учёбы' }
+    ];
+
+    const categories = [
+      { value: 'all', label: 'Все' },
+      { value: 'code', label: 'Приложения' },
+      { value: 'prompt', label: 'Промптинг' },
+      { value: 'study', label: 'Учёба' },
+      { value: 'creative', label: 'Контент' }
+    ];
+
+    const STORAGE_PROGRESS = 'ai-course-progress-v1';
+    const STORAGE_NOTES = 'ai-course-notes-v1';
+    const STORAGE_THEME = 'ai-course-theme-v1';
+
+    let completed = {};
+    let notes = {};
+    let openNotes = {};
+    let activeCategory = 'all';
+    let activeStatus = 'all';
+
+    try { completed = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || '{}'); } catch (e) {}
+    try { notes = JSON.parse(localStorage.getItem(STORAGE_NOTES) || '{}'); } catch (e) {}
+
+    const gridEl = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+    const searchEl = document.getElementById('search');
+    const clearSearchEl = document.getElementById('clear-search');
+    const chipsEl = document.getElementById('category-chips');
+    const statusGroupEl = document.getElementById('status-group');
+    const pathStepsEl = document.getElementById('path-steps');
+    const doneEl = document.getElementById('done');
+    const totalEl = document.getElementById('total');
+    const progressBarEl = document.getElementById('progress-bar');
+    const progressFillEl = document.getElementById('progress-fill');
+    const themeToggleEl = document.getElementById('theme-toggle');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      themeToggleEl.innerHTML = isDark
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      themeToggleEl.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_THEME); } catch (e) {}
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark ? 'dark' : 'light');
+      }
+    }
+
+    themeToggleEl.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+    });
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(completed)); } catch (e) {}
+    }
+
+    function saveNotes() {
+      try { localStorage.setItem(STORAGE_NOTES, JSON.stringify(notes)); } catch (e) {}
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = categories.map(cat => {
+        const count = cat.value === 'all'
+          ? courses.length
+          : courses.filter(c => c.category === cat.value).length;
+        const pressed = activeCategory === cat.value;
+        return `<button type="button" class="chip" data-cat="${cat.value}" aria-pressed="${pressed}">${cat.label} (${count})</button>`;
+      }).join('');
+    }
+
+    function renderPath() {
+      pathStepsEl.innerHTML = startPath.map((step, i) => {
+        const isDone = !!completed[step.id];
+        const marker = isDone
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+          : (i + 1);
+        return `<button type="button" class="step-btn ${isDone ? 'is-done' : ''}" data-jump="${step.id}">
+          <span class="step-num">${marker}</span>
+          <span class="step-label">${step.short}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderProgress() {
+      const doneCount = courses.filter(c => completed[c.id]).length;
+      const pct = Math.round((doneCount / courses.length) * 100);
+      doneEl.textContent = doneCount;
+      totalEl.textContent = courses.length;
+      progressBarEl.setAttribute('aria-valuenow', String(doneCount));
+      progressFillEl.style.width = pct + '%';
+    }
+
+    function renderCourses() {
+      const q = searchEl.value.trim().toLowerCase();
+      clearSearchEl.hidden = q.length === 0;
+
+      const visible = courses.filter(c => {
+        if (activeCategory !== 'all' && c.category !== activeCategory) return false;
+        if (activeStatus === 'done' && !completed[c.id]) return false;
+        if (activeStatus === 'todo' && completed[c.id]) return false;
+        if (!q) return true;
+        const hay = `${c.provider} ${c.tag} ${c.title} ${c.desc} ${c.meta} ${notes[c.id] || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      gridEl.innerHTML = visible.map(c => {
+        const isDone = !!completed[c.id];
+        const noteText = notes[c.id] || '';
+        const hasNote = noteText.trim().length > 0;
+        const showNote = !!openNotes[c.id] || hasNote;
+
+        return `<article class="card ${isDone ? 'is-done' : ''}" id="course-${c.id}">
+          <div class="card-top">
+            <span class="provider">${escapeHtml(c.provider)}</span>
+            <div class="badges">
+              ${isDone ? '<span class="done-badge">Пройдено</span>' : ''}
+              <span class="tag">${escapeHtml(c.tag)}</span>
+            </div>
+          </div>
+          <h2>${escapeHtml(c.title)}</h2>
+          <p class="desc">${escapeHtml(c.desc)}</p>
+          <div class="meta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span>${escapeHtml(c.meta)}</span>
+          </div>
+          ${showNote ? `<div class="note-box">
+            <textarea class="note-input" rows="2" data-note-id="${c.id}" aria-label="Заметка к курсу ${escapeHtml(c.title)}" placeholder="Личная заметка: например, на каком уроке остановился">${escapeHtml(noteText)}</textarea>
+          </div>` : ''}
+          <div class="actions">
+            <a class="btn-primary" href="${c.url}" target="_blank" rel="noopener noreferrer">
+              <span>Открыть курс</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"/>
+              </svg>
+            </a>
+            <button type="button" class="btn-check ${isDone ? 'is-done' : ''}" data-toggle-id="${c.id}" aria-pressed="${isDone}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span>${isDone ? 'Готово' : 'Отметить'}</span>
+            </button>
+            <button type="button" class="btn-note ${hasNote ? 'has-note' : ''}" data-note-toggle="${c.id}" aria-label="Заметка к курсу" title="Заметка">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+
+      emptyEl.hidden = visible.length > 0;
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderPath();
+      renderChips();
+      renderCourses();
+    }
+
+    chipsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderChips();
+      renderCourses();
+    });
+
+    statusGroupEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-status]');
+      if (!btn) return;
+      activeStatus = btn.dataset.status;
+      statusGroupEl.querySelectorAll('.seg-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      renderCourses();
+    });
+
+    pathStepsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-jump]');
+      if (!btn) return;
+      const id = btn.dataset.jump;
+      if (!document.getElementById('course-' + id)) {
+        activeCategory = 'all';
+        activeStatus = 'all';
+        searchEl.value = '';
+        statusGroupEl.querySelectorAll('.seg-btn').forEach(b => {
+          b.setAttribute('aria-pressed', String(b.dataset.status === 'all'));
+        });
+        renderAll();
+      }
+      const card = document.getElementById('course-' + id);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('is-highlighted');
+        setTimeout(() => card.classList.remove('is-highlighted'), 1400);
+      }
+    });
+
+    gridEl.addEventListener('click', e => {
+      const toggleBtn = e.target.closest('[data-toggle-id]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggleId;
+        completed[id] = !completed[id];
+        saveProgress();
+        renderProgress();
+        renderPath();
+        renderCourses();
+        return;
+      }
+
+      const noteBtn = e.target.closest('[data-note-toggle]');
+      if (noteBtn) {
+        const id = noteBtn.dataset.noteToggle;
+        openNotes[id] = !openNotes[id];
+        renderCourses();
+        if (openNotes[id]) {
+          const input = gridEl.querySelector(`[data-note-id="${id}"]`);
+          if (input) input.focus();
+        }
+      }
+    });
+
+    gridEl.addEventListener('input', e => {
+      const textarea = e.target.closest('[data-note-id]');
+      if (!textarea) return;
+      const id = textarea.dataset.noteId;
+      notes[id] = textarea.value;
+      saveNotes();
+      const btn = gridEl.querySelector(`[data-note-toggle="${id}"]`);
+      if (btn) btn.classList.toggle('has-note', textarea.value.trim().length > 0);
+    });
+
+    searchEl.addEventListener('input', renderCourses);
+
+    clearSearchEl.addEventListener('click', () => {
+      searchEl.value = '';
+      renderCourses();
+      searchEl.focus();
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      activeCategory = 'all';
+      activeStatus = 'all';
+      searchEl.value = '';
+      statusGroupEl.querySelectorAll('.seg-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.status === 'all'));
+      });
+      renderAll();
+    });
+
+    initTheme();
+    renderAll();
+  </script>
+</body>
+</html>
