@@ -717,11 +717,11 @@
           <h1>Курсы по ИИ</h1>
         </div>
         <div class="topbar-right">
-          <span class="progress-pill" aria-live="polite"><b id="done">0</b> из <span id="total">6</span></span>
+          <span class="progress-pill" aria-live="polite"><b id="done">0</b> из <span id="total">10</span></span>
           <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему"></button>
         </div>
       </div>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar">
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
     </div>
@@ -837,6 +837,46 @@
         desc: 'Вводный мастер-класс о популярных нейросетях; среди заявленных инструментов — ChatGPT и Gemini.',
         meta: 'Бесплатный мастер-класс · вводный уровень',
         url: 'https://bootcamp.skillbox.ru/neyroset'
+      },
+      {
+        id: 'stepik-agents',
+        provider: 'Stepik',
+        category: 'code',
+        tag: 'Приложения',
+        title: 'Введение в разработку ИИ-агентов',
+        desc: 'Работа с LLM на Python: от первого API-запроса и Structured Output до создания ИИ-агента с Function Calling на LangGraph.',
+        meta: 'Бесплатно · видеоуроки (2,5 ч) · 19 уроков · 7 лабораторных',
+        url: 'https://stepik.org/course/272932/promo'
+      },
+      {
+        id: 'stepik-llm',
+        provider: 'Stepik',
+        category: 'code',
+        tag: 'Приложения',
+        title: 'Внутри LLM: как думает ChatGPT?',
+        desc: 'Разбор устройства больших языковых моделей: токенизация, трансформеры, генерация текста и причины галлюцинаций.',
+        meta: 'Бесплатно · видеоуроки (7 ч) · 15 уроков · 46 тестов',
+        url: 'https://stepik.org/course/243156/promo'
+      },
+      {
+        id: 'stepik-tumgu',
+        provider: 'Stepik · ТюмГУ',
+        category: 'study',
+        tag: 'Учёба',
+        title: 'ИИ в деле: как использовать нейросети в учёбе и в жизни',
+        desc: 'Видеокурс Тюменского государственного университета о применении нейросетей в учёбе и повседневных задачах.',
+        meta: 'Бесплатно · видеоуроки (~4 ч) · 16 уроков',
+        url: 'https://stepik.org/course/246414/promo'
+      },
+      {
+        id: 'stepik-marathon',
+        provider: 'Stepik',
+        category: 'creative',
+        tag: 'Контент',
+        title: 'Марафон по лучшим нейросетям: от нуля до первых результатов',
+        desc: 'Практика с нуля: работа с фото в Gemini, инфографика в ChatGPT, музыка в Suno, озвучка и сборка презентаций в Gamma.',
+        meta: 'Бесплатно · видеоуроки (1,5 ч) · 16 уроков · 65 тестов',
+        url: 'https://stepik.org/course/231567/promo'
       }
     ];
 
@@ -950,6 +990,7 @@
       const pct = Math.round((doneCount / courses.length) * 100);
       doneEl.textContent = doneCount;
       totalEl.textContent = courses.length;
+      progressBarEl.setAttribute('aria-valuemax', String(courses.length));
       progressBarEl.setAttribute('aria-valuenow', String(doneCount));
       progressFillEl.style.width = pct + '%';
     }
